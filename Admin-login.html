@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+
+  <title>Admin Login</title>
+  <style>
+    body { font-family: Arial; background:#f3f4f6; display:flex; justify-content:center; align-items:center; height:100vh; }
+    .login-container { background:white; padding:40px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); text-align:center; }
+    input { margin:8px 0; padding:10px; width:250px; border-radius:6px; border:1px solid #ccc; }
+    button { margin-top:12px; padding:10px 20px; border:none; border-radius:6px; background-color:#7c3aed; color:white; cursor:pointer; }
+    button:hover { background-color:#6d28d9; }
+    
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2 style="color:#7c3aed;">Admin Login</h2>
+  <input type="email" id="email" placeholder="Enter admin email" />
+  <br />
+  <input type="password" id="password" placeholder="Enter password" />
+  <br />
+  <button id="loginBtn">Login</button>
+</div>
+
+<script type="module">
+  import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+  import { auth } from "./Firebase.js";
+
+  const ADMIN_EMAIL = "anjalichouhan2277@gmail.com";
+
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      if (user.email === ADMIN_EMAIL) {
+        localStorage.setItem("adminLoggedIn", "true");
+        alert("Login successful! Redirecting to Dashboard.");
+        window.location.href = "Products.html";
+      } else {
+        alert("You are not admin!");
+        await auth.signOut();
+      }
+    } catch (err) {
+      console.error(err.code, err.message);
+      alert("Login failed: " + err.message);
+    }
+  });
+</script>
+
+</body>
+</html>

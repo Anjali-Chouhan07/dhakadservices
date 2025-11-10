@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+
+<script type="module" src="Firebase.js"></script>
+<style>
+  
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+body {
+  background: white;
+  font-family: 'Segoe UI', sans-serif;
+  width: 100%;
+  height: 100%;
+}
+
+h2 {
+  position: relative;
+  top: 100px;
+  text-align: center;
+  color: #1c92d2;
+  margin-bottom: 30px;
+}
+
+/* Upload Section */
+.upload-section {
+  position: relative;
+  top: 120px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: none;
+}
+
+input, button {
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+#uploadBtn { background: #1c92d2; color: white; }
+#logoutBtn { background: gray; color: white; margin-left: 10px; }
+.delete-btn { background: red; color: white; margin-top: 8px; }
+
+/* Products Grid */
+#productContainer {
+  position: relative;
+  top: 120px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 0 50px;
+}
+
+.product-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: scale(1.03);
+}
+
+.product-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.product-card p {
+  margin: 5px 0;
+  text-align: center;
+}
+
+/* Navbar */
+nav {
+  width: 100%;
+  height: 80px;
+  background-color: white !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#navbar.scrolled {
+  background-color: white !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.logo-img {
+  height: 50px;
+  vertical-align: middle;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+
+label.logo a {
+  padding-left: 10px;
+  font-size: 25px;
+  color: #1c92d2;
+  line-height: 80px;
+  font-weight: 500;
+}
+
+/* Navbar links */
+nav ul {
+  list-style: none;
+  display: flex;
+  margin-right: 40px;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #1c92d2;
+  font-size: 20px;
+  text-transform: capitalize;
+  padding: 8px 15px;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #1a525e;
+  transition: width 0.4s ease;
+}
+
+nav ul li a:hover::after {
+  width: 80%;
+}
+
+.active {
+  background-color: #1c92d2;
+  border-radius: 15px;
+  color: white;
+}
+
+/* Hamburger menu */
+#checkbtn {
+  display: none;
+  font-size: 30px;
+  color: black;
+}
+
+#check:checked ~ ul {
+  left: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .logo-img { height: 40px; margin-right: 8px; }
+  label.logo a { font-size: 18px; padding-left: 3px; font-weight: 800; }
+  nav ul li a { padding: 3px 7px; font-size: 16px; }
+}
+
+@media (max-width: 992px) {
+  nav ul {
+    flex-direction: column;
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: 100vh;
+    background-color: white;
+    transition: 0.5s ease;
+    padding-top: 30px;
+  }
+  nav ul li { display: block; margin: 20px 0; text-align: center; }
+  #checkbtn { display: block; color: #1c92d2; cursor: pointer; }
+}
+
+@media (max-width: 768px) {
+  nav { height: 70px; padding: 0 20px; }
+  label.logo a { font-size: 18px; padding-left: 5px; }
+  .logo-img { height: 35px; margin-right: 5px; }
+  nav ul li a { font-size: 16px; padding: 8px 12px; }
+}
+
+@media (max-width: 480px) {
+  label.logo a { font-size: 14px; }
+  .logo-img { height: 30px; }
+  nav ul li a { font-size: 14px; padding: 6px 10px; }
+}
+.add-to-cart-btn {
+  background-color: #28a745; /* Green */
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #218838; /* Darker green on hover */
+}
+
+
+
+.cart-icon {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #1c92d2;
+  color: white;
+  font-size: 30px;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+}
+
+.cart-icon:hover {
+  background: #156fa8;
+  transform: scale(1.1);
+}
+
+
+
+</style>
+</head>
+<body>
+  <a href="cart.html" class="cart-icon">
+  🛒
+</a>
+
+ <!-- navbar -->
+  <nav id="navbar">
+    
+    <label class="logo">
+      <a href="#"><img src="logo dhakad.jpg.jpeg" alt="Logo" class="logo-img">   DHAKAD ENGINEERING
+      SERVICES</a></label>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="Products.html">Products</a></li>
+      <li><a href="ourproject_bento.html">Our Services</a></li>
+      <li><a class="active" href="#contact us">Contact Us</a></li>
+    </ul>
+  </nav>
+
+<h2>Products board</h2>
+<div class="upload-section" id="uploadSection">
+  <h3>Upload New Product</h3>
+  <input type="file" id="fileInput" />
+  <input type="text" id="caption" placeholder="Product Name" />
+  <input type="number" id="price" placeholder="Price" />
+  <br>
+  <button id="uploadBtn">Upload</button>
+  <button id="logoutBtn">Logout</button>
+</div>
+
+<div id="productContainer"></div>
+
+<script type="module">
+import { auth, db } from "./";
+import { addDoc, collection, onSnapshot, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+import { signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+
+const ADMIN_EMAIL = "anjalichouhan2277@gmail.com";
+let isAdmin = false;
+
+// Check admin login
+onAuthStateChanged(auth, (user) => {
+  if (user?.email === ADMIN_EMAIL && localStorage.getItem("adminLoggedIn") === "true") {
+    isAdmin = true;
+    document.getElementById("uploadSection").style.display = "block";
+  } else {
+    isAdmin = false;
+    document.getElementById("uploadSection").style.display = "none";
+  }
+  document.getElementById("logoutBtn").style.display = isAdmin ? "inline-block" : "none";
+});
+
+// Logout
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  localStorage.removeItem("adminLoggedIn");
+  window.location.href = "admin-login.html";
+});
+
+// Upload Product (Admin)
+document.getElementById("uploadBtn").addEventListener("click", async () => {
+  if (!isAdmin) return alert("Only admin can upload!");
+  const file = document.getElementById("fileInput").files[0];
+  const caption = document.getElementById("caption").value;
+  const price = document.getElementById("price").value;
+  if (!file || !caption || !price) return alert("All fields required");
+
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "YOUR_CLOUDINARY_UPLOAD_PRESET");
+
+    const res = await fetch(`https://api.cloudinary.com/v1_1/dyte9olee/upload`, {
+      method: "POST", body: formData
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error.message);
+
+    await addDoc(collection(db, "products"), {
+      url: data.secure_url,
+      caption,
+      price,
+      createdAt: serverTimestamp()
+    });
+
+    alert("Product uploaded!");
+    document.getElementById("fileInput").value = "";
+    document.getElementById("caption").value = "";
+    document.getElementById("price").value = "";
+  } catch (err) {
+    console.error(err);
+    alert("Upload failed: " + err.message);
+  }
+});
+
+const productContainer = document.getElementById("productContainer");
+const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+
+onSnapshot(q, (snapshot) => {
+  productContainer.innerHTML = "";
+  snapshot.docs.forEach(docSnap => {
+    const data = docSnap.data();
+    const div = document.createElement("div");
+    div.className = "product-card";
+    div.innerHTML = `
+      <img src="${data.url}" alt="${data.caption}">
+      <p>₹ ${data.price}</p>
+      <p>${data.caption}</p>
+      <button class="add-to-cart-btn">Add to Cart</button>
+      <button class="delete-btn">Delete</button>
+    `;
+    productContainer.appendChild(div);
+
+    // Delete button for admin only
+    const deleteBtn = div.querySelector(".delete-btn");
+    if (!isAdmin) deleteBtn.style.display = "none";
+    deleteBtn.addEventListener("click", async () => {
+      if (!isAdmin) return;
+      if (confirm("Delete this product?")) {
+        await deleteDoc(doc(db, "products", docSnap.id));
+      }
+    });
+
+    // Add to Cart button
+   // Add to Cart button
+const addToCartBtn = div.querySelector(".add-to-cart-btn");
+addToCartBtn.addEventListener("click", () => {
+  // Get existing cart from localStorage or empty array
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Add this product to cart
+  cart.push({
+    id: docSnap.id,
+    caption: data.caption,
+    price: data.price,
+    url: data.url
+  });
+
+  // Save back to localStorage
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  alert(`"${data.caption}" added to cart!`);
+});
+
+  });
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Form</title>
+<style>
+  /* Basic Reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background: #f5faff; /* Light blue background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .order-form {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .order-form h2 {
+    color: #1c92d2;
+    margin-bottom: 30px;
+    font-size: 28px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cce0f5;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+
+  .form-group input:focus {
+    border-color: #1c92d2;
+    outline: none;
+    box-shadow: 0 0 6px rgba(28,146,210,0.3);
+  }
+
+  .form-actions {
+    margin-top: 20px;
+  }
+
+  .form-actions button {
+    width: 100%;
+    padding: 14px;
+    background: #1c92d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .form-actions button:hover {
+    background: #0071a3;
+  }
+
+  @media (max-width: 480px) {
+    .order-form {
+      padding: 30px 20px;
+    }
+    .order-form h2 {
+      font-size: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="order-form" id="orderForm">
+  <h2>Enter Your Details</h2>
+  <div class="form-group">
+    <label for="userName">Name</label>
+    <input type="text" id="userName" placeholder="Your full name">
+  </div>
+  <div class="form-group">
+    <label for="userPhone">Mobile Number</label>
+    <input type="text" id="userPhone" placeholder="Your phone number">
+  </div>
+  <div class="form-actions">
+    <button onclick="sendToWhatsApp()">Confirm & Send</button>
+  </div>
+</div>
+
+<script>
+function sendToWhatsApp() {
+  let name = document.getElementById("userName").value.trim();
+  let phone = document.getElementById("userPhone").value.trim();
+
+  if (!name || !phone) {
+    alert("Please fill all details!");
+    return;
+  }
+
+  let message = `Name: ${name}%0A` +
+                `Phone: ${phone}%0A` +
+                `Message: I came across your website and would like to discuss a construction project. Can we chat here?`;
+
+  let companyNumber = "9753448117";
+  let url = `https://wa.me/${companyNumber}?text=${message}`;
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

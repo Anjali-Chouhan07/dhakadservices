@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f7faff;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1c92d2;
+      margin-bottom: 30px;
+    }
+
+    .cart-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-right: 20px;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-info h3 {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .item-info p {
+      color: #555;
+    }
+
+    .remove-btn {
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .remove-btn:hover {
+      background-color: darkred;
+    }
+
+    .cart-summary {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    .clear-cart-btn {
+      background-color: #1c92d2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+      float: right;
+      margin-bottom: 20px;
+      margin-top: 1px;
+      margin-left: 10px;
+    }
+
+    .clear-cart-btn:hover {
+      background-color: #156fa8;
+    }
+
+    .empty {
+      text-align: center;
+      font-size: 20px;
+      color: #666;
+      margin-top: 40px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      background: #1c92d2;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #218838;
+    }
+
+    /* Floating Buy Now Button */
+    /* Floating Buy Now Button */
+.buy-now-icon {
+  position: fixed;
+  bottom: 30px;
+  right: 30px; /* 👈 changed from left:30px to right:30px */
+  background: #28a745;
+  color: white;
+  font-size: 22px;
+  border-radius: 10px;
+  border: 1px solid black;
+  width: 200px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+}
+
+.buy-now-icon:hover {
+  background: #218838;
+  transform: scale(1.1);
+}
+
+
+    /* Popup Order Form */
+    .order-popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .order-form {
+      background: white;
+      width: 90%;
+      max-width: 400px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .order-form h2 {
+      text-align: center;
+      color: #1c92d2;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin: 15px 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .form-actions {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .form-actions button {
+      background: #1c92d2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .form-actions button:hover {
+      background: #156fa8;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+  </style>
+</head>
+<body>
+
+  <a href="Products.html" class="back-btn">Back To Products</a>
+
+  <h1>Your Shopping Cart</h1>
+
+  <div class="cart-container" id="cartContainer">
+    <!-- Cart items will be shown here -->
+  </div>
+
+  <!-- Floating Buy Now Icon -->
+  <div class="buy-now-icon" onclick="openForm()">Buy Now</div>
+
+  <!-- Order Popup -->
+  <div class="order-popup" id="orderPopup">
+    <div class="order-form">
+      <h2>Enter Your Details</h2>
+      <div class="form-group">
+        <label for="userName">Name</label>
+        <input type="text" id="userName" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label for="userPhone">Mobile Number</label>
+        <input type="text" id="userPhone" placeholder="Your phone number">
+      </div>
+      <div class="form-actions">
+        <button onclick="sendToWhatsApp()">Confirm & Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cartContainer = document.getElementById("cartContainer");
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderCart() {
+      cartContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `<p class="empty">Your cart is empty 🛒</p>`;
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += Number(item.price);
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <img src="${item.url}" alt="${item.caption}">
+          <div class="item-info">
+            <h3>${item.caption}</h3>
+            <p>₹ ${item.price}</p>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        cartContainer.appendChild(div);
+      });
+
+      const summary = document.createElement("div");
+      summary.classList.add("cart-summary");
+      summary.innerHTML = `
+        <strong>Total: ₹ ${total.toFixed(2)}</strong>
+        <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+      `;
+      cartContainer.appendChild(summary);
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function clearCart() {
+      if (confirm("Clear all items from cart?")) {
+        localStorage.removeItem("cart");
+        cart = [];
+        renderCart();
+      }
+    }
+
+    renderCart();
+
+    // WhatsApp Order Form Logic
+    const popup = document.getElementById("orderPopup");
+
+    function openForm() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      popup.style.display = "flex";
+    }
+
+    window.onclick = function(e) {
+      if (e.target === popup) popup.style.display = "none";
+    }
+
+    function sendToWhatsApp() {
+      let name = document.getElementById("userName").value.trim();
+      let phone = document.getElementById("userPhone").value.trim();
+
+      if (!name || !phone) {
+        alert("Please fill all details!");
+        return;
+      }
+
+      let total = 0;
+      let message = `Hello, I want to place an order:\n\n`;
+      cart.forEach((item, index) => {
+        message += `${index+1}. ${item.caption} - ₹${item.price}\n`;
+        total += Number(item.price);
+      });
+      message += `\nTotal: ₹${total}\n`;
+      message += `\nCustomer Name: ${name}\nMobile: ${phone}`;
+
+      let encodedMessage = encodeURIComponent(message);
+
+      // 🔹 Change this to your WhatsApp number (with country code)
+      let companyNumber = "916261118789";
+
+      let url = `https://wa.me/${companyNumber}?text=${encodedMessage}`;
+      window.open(url, "_blank");
+
+      // Close popup
+      popup.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
